@@ -1,0 +1,28 @@
+# verl ToolAgentLoop config for Multi-Turn GPU Kernel & Distributed Comm RL
+#   actor_rollout_ref.rollout.multi_turn.tool_config_path=configs/tool_kernel_sandbox.yaml
+tools:
+  - class_name: rl.kernel_tool.KernelSandboxTool
+    config:
+      type: native
+      # Override via KERNEL_SANDBOX_URL / KERNEL_SANDBOX_TIMEOUT env vars
+      sandbox_url: http://127.0.0.1:8790/eval
+      timeout: 600
+      max_response_chars: 1600
+    tool_schema:
+      type: function
+      function:
+        name: profile_kernel
+        description: >-
+          Compile, verify numerical correctness on hidden random inputs, and benchmark
+          a Python/Triton GPU kernel defining `solution(...)` on an isolated physical GPU.
+          Returns verified speedup, HBM bandwidth (GB/s), TFLOP/s, VRAM, and bottleneck hints.
+        parameters:
+          type: object
+          properties:
+            task_id:
+              type: string
+              description: Exact Task ID from the prompt.
+            code:
+              type: string
+              description: Complete self-contained Python/Triton code defining `solution(...)`.
+          required: [task_id, code]

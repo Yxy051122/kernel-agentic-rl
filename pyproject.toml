@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kernel-agentic-rl"
+version = "0.1.0"
+description = "Multi-turn Agentic RL for GPU Kernel & Distributed Communication Optimization at Cluster Scale"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.24",
+    "pyyaml>=6.0",
+    "requests>=2.31",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7.4"]
+server = ["fastapi>=0.110", "uvicorn>=0.29", "pydantic>=2.6"]
+data = ["pyarrow>=15.0", "pandas>=2.1"]
+plot = ["matplotlib>=3.8"]
+
+[tool.setuptools.packages.find]
+include = ["env*", "rl*", "eval*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

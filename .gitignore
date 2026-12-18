@@ -1,0 +1,22 @@
+# Python / build
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+dist/
+build/
+
+# Data, checkpoints, logs
+data/
+outputs/
+checkpoints/
+wandb/
+tensorboard/
+*.parquet
+*.pt
+*.ckpt
+*.safetensors
+*.jsonl
+.DS_Store
